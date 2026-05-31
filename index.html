@@ -1,0 +1,2523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nabil & Kabita — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose-gold: #c9966a;
+        --champagne: #e8d5b0;
+        --blush: #f2c4ce;
+        --cream: #faf6f0;
+        --dark: #2d1b14;
+        --dark2: #4a2c20;
+        --gold: #d4af7a;
+        --light-blush: #fdf0f3;
+        --glass-bg: rgba(255, 255, 255, 0.18);
+        --glass-border: rgba(201, 150, 106, 0.3);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      /* ===== LOADING SCREEN ===== */
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: linear-gradient(
+          135deg,
+          #2d1b14 0%,
+          #4a2c20 50%,
+          #2d1b14 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: loaderFade 0.8s ease 2.8s forwards;
+      }
+      #loader .loader-rings {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin-bottom: 32px;
+      }
+      #loader .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        animation: ringRotate 2s linear infinite;
+      }
+      #loader .ring:nth-child(1) {
+        inset: 0;
+        border-top-color: var(--rose-gold);
+        animation-duration: 2s;
+      }
+      #loader .ring:nth-child(2) {
+        inset: 12px;
+        border-right-color: var(--champagne);
+        animation-duration: 1.5s;
+        animation-direction: reverse;
+      }
+      #loader .ring:nth-child(3) {
+        inset: 24px;
+        border-bottom-color: var(--blush);
+        animation-duration: 1s;
+      }
+      #loader .ring-center {
+        position: absolute;
+        inset: 40px;
+        background: var(--rose-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      #loader h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--champagne);
+        font-size: 28px;
+        font-weight: 300;
+        letter-spacing: 3px;
+        animation: textGlow 1.5s ease-in-out infinite alternate;
+      }
+      #loader p {
+        color: rgba(232, 213, 176, 0.6);
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-top: 8px;
+      }
+      @keyframes ringRotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+      @keyframes textGlow {
+        from {
+          text-shadow: 0 0 10px rgba(201, 150, 106, 0.3);
+        }
+        to {
+          text-shadow: 0 0 30px rgba(201, 150, 106, 0.8);
+        }
+      }
+      @keyframes loaderFade {
+        to {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      /* ===== SCROLL PROGRESS ===== */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        z-index: 1000;
+        background: linear-gradient(
+          90deg,
+          var(--rose-gold),
+          var(--champagne),
+          var(--blush)
+        );
+        width: 0%;
+        transition: width 0.1s;
+      }
+
+      /* ===== NAVBAR ===== */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 500;
+        padding: 16px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        backdrop-filter: blur(20px);
+        background: rgba(250, 246, 240, 0.85);
+        border-bottom: 1px solid var(--glass-border);
+        transition: all 0.4s ease;
+      }
+      nav.scrolled {
+        padding: 10px 40px;
+        box-shadow: 0 4px 30px rgba(45, 27, 20, 0.1);
+      }
+      .nav-brand {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--rose-gold);
+        font-size: 20px;
+        font-weight: 400;
+        letter-spacing: 2px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--dark2);
+        text-decoration: none;
+        font-weight: 400;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--rose-gold);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--rose-gold);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      #dark-toggle {
+        background: none;
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 6px 14px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s;
+        color: var(--dark2);
+        backdrop-filter: blur(10px);
+      }
+      #dark-toggle:hover {
+        background: var(--rose-gold);
+        color: white;
+        border-color: var(--rose-gold);
+      }
+      #music-btn {
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        border: none;
+        border-radius: 20px;
+        padding: 7px 16px;
+        cursor: pointer;
+        font-size: 12px;
+        color: white;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #music-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(201, 150, 106, 0.4);
+      }
+
+      /* ===== HERO ===== */
+      #hero {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          160deg,
+          #faf6f0 0%,
+          #fdf0f3 40%,
+          #f5ede0 100%
+        );
+      }
+      #particle-canvas {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .hero-garden {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 45%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .garden-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(150, 200, 100, 0.15) 60%,
+          rgba(80, 140, 60, 0.25) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 0 20px;
+        margin-top: -80px;
+        animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 3.2s both;
+      }
+      @keyframes heroReveal {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-tag {
+        font-size: 11px;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: var(--rose-gold);
+        margin-bottom: 20px;
+        animation: heroReveal 1s ease 3.4s both;
+      }
+      .hero-names {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 300;
+        font-size: clamp(42px, 7vw, 90px);
+        line-height: 1.1;
+        color: var(--dark);
+        letter-spacing: -1px;
+        animation: heroReveal 1s ease 3.6s both;
+      }
+      .hero-names .name-a {
+        display: block;
+      }
+      .hero-names .heart-divider {
+        font-size: clamp(24px, 3.5vw, 48px);
+        color: var(--rose-gold);
+        display: block;
+        margin: 8px 0;
+        animation: heartBeat 1.5s ease-in-out infinite;
+      }
+      @keyframes heartBeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        14% {
+          transform: scale(1.2);
+        }
+        28% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.15);
+        }
+      }
+      .hero-names .name-b {
+        display: block;
+        font-style: italic;
+        color: var(--dark2);
+      }
+      .hero-date {
+        font-family: "Cinzel", serif;
+        font-size: 13px;
+        letter-spacing: 5px;
+        color: var(--rose-gold);
+        margin: 24px 0 32px;
+        animation: heroReveal 1s ease 3.8s both;
+      }
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--rose-gold) 0%,
+          var(--gold) 100%
+        );
+        color: white;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.4s;
+        box-shadow: 0 8px 30px rgba(201, 150, 106, 0.4);
+        animation: heroReveal 1s ease 4s both;
+      }
+      .hero-cta:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 16px 40px rgba(201, 150, 106, 0.6);
+      }
+
+      /* Floating decorative elements */
+      .float-el {
+        position: absolute;
+        pointer-events: none;
+        animation: floatAnim linear infinite;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      @keyframes floatAnim {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-20vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* ===== SECTION BASE ===== */
+      section {
+        padding: 100px 20px;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .section-tag {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--rose-gold);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 5vw, 58px);
+        font-weight: 300;
+        color: var(--dark);
+        line-height: 1.2;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--rose-gold);
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .divider-line {
+        height: 1px;
+        width: 60px;
+        background: var(--rose-gold);
+        opacity: 0.5;
+      }
+      .divider span {
+        color: var(--rose-gold);
+        font-size: 16px;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== COUNTDOWN ===== */
+      #countdown {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+        padding: 80px 20px;
+      }
+      #countdown .section-title {
+        color: var(--champagne);
+      }
+      #countdown .section-tag {
+        color: var(--rose-gold);
+      }
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .cd-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 32px 16px;
+        text-align: center;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .cd-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(201, 150, 106, 0.3);
+      }
+      .cd-number {
+        font-family: "Cinzel", serif;
+        font-size: clamp(36px, 5vw, 56px);
+        color: var(--champagne);
+        font-weight: 600;
+        line-height: 1;
+        text-shadow: 0 0 30px rgba(201, 150, 106, 0.5);
+        transition: all 0.3s;
+      }
+      .cd-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(232, 213, 176, 0.6);
+        margin-top: 8px;
+      }
+
+      /* ===== LOVE STORY ===== */
+      #love-story {
+        background: var(--light-blush);
+      }
+      .timeline {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--rose-gold) 10%,
+          var(--rose-gold) 90%,
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+      .timeline-item {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 60px;
+        align-items: center;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s ease;
+      }
+      .timeline-item.right {
+        flex-direction: row-reverse;
+        transform: translateX(30px);
+      }
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .timeline-card {
+        flex: 1;
+        background: white;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(45, 27, 20, 0.08);
+        border: 1px solid rgba(201, 150, 106, 0.15);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .timeline-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(45, 27, 20, 0.12);
+      }
+      .timeline-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(201, 150, 106, 0.4);
+        position: relative;
+        z-index: 1;
+      }
+      .timeline-year {
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--rose-gold);
+        margin-bottom: 6px;
+      }
+      .timeline-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 8px;
+      }
+      .timeline-card p {
+        color: #7a6055;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* ===== EVENT DETAILS ===== */
+      #event-details {
+        background: var(--cream);
+      }
+      .event-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .event-card {
+        background: white;
+        border-radius: 24px;
+        padding: 36px 28px;
+        text-align: center;
+        border: 1px solid rgba(201, 150, 106, 0.15);
+        box-shadow: 0 8px 30px rgba(45, 27, 20, 0.05);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .event-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 60px rgba(45, 27, 20, 0.12);
+        border-color: var(--rose-gold);
+      }
+      .event-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(201, 150, 106, 0.15),
+          rgba(212, 175, 122, 0.2)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 28px;
+        transition: transform 0.3s;
+      }
+      .event-card:hover .event-icon {
+        transform: scale(1.15) rotate(5deg);
+      }
+      .event-card h3 {
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--rose-gold);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .event-card .event-value {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        color: var(--dark);
+        font-weight: 400;
+        margin-bottom: 6px;
+      }
+      .event-card p {
+        color: #9a8075;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* ===== COUPLE ===== */
+      #couple {
+        background: linear-gradient(135deg, #fdf0f3 0%, #faf6f0 100%);
+      }
+      .couple-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 40px;
+        align-items: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .couple-card {
+        background: white;
+        border-radius: 28px;
+        padding: 48px 32px;
+        text-align: center;
+        box-shadow: 0 16px 50px rgba(45, 27, 20, 0.08);
+        border: 1px solid rgba(201, 150, 106, 0.15);
+        transition: all 0.4s;
+      }
+      .couple-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 70px rgba(45, 27, 20, 0.15);
+      }
+      .couple-avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        margin: 0 auto 24px;
+        background: linear-gradient(
+          135deg,
+          var(--blush) 0%,
+          var(--champagne) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        box-shadow: 0 12px 30px rgba(201, 150, 106, 0.3);
+        transition: transform 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .couple-card:hover .couple-avatar {
+        transform: scale(1.08);
+      }
+      .couple-avatar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+      }
+      .couple-card .couple-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 6px;
+      }
+      .couple-card .couple-role {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--rose-gold);
+        margin-bottom: 16px;
+      }
+      .couple-card .couple-bio {
+        color: #9a8075;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .couple-divider {
+        text-align: center;
+      }
+      .couple-divider .big-heart {
+        font-size: 56px;
+        display: block;
+        animation: heartBeat 1.5s ease-in-out infinite;
+      }
+      .couple-divider p {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--rose-gold);
+        font-size: 18px;
+        margin-top: 12px;
+      }
+
+      /* ===== GALLERY ===== */
+      #gallery {
+        background: var(--dark);
+      }
+      #gallery .section-title {
+        color: var(--champagne);
+      }
+      #gallery .section-tag {
+        color: var(--rose-gold);
+      }
+      .gallery-grid {
+        columns: 3;
+        column-gap: 16px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .gallery-item {
+        break-inside: avoid;
+        margin-bottom: 16px;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        transition:
+          transform 0.4s,
+          box-shadow 0.4s;
+      }
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .gallery-item .gallery-img {
+        width: 100%;
+        display: block;
+        border-radius: 16px;
+        transition: transform 0.6s;
+      }
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.08);
+      }
+      .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(45, 27, 20, 0.7), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+      .gallery-overlay p {
+        color: white;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      /* Gallery placeholder cards */
+      .gallery-placeholder {
+        width: 100%;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: rgba(232, 213, 176, 0.4);
+      }
+
+      /* ===== SCHEDULE ===== */
+      #schedule {
+        background: var(--light-blush);
+      }
+      .schedule-list {
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .schedule-list::before {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--rose-gold) 5%,
+          var(--rose-gold) 95%,
+          transparent
+        );
+      }
+      .schedule-item {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 32px;
+        align-items: flex-start;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.6s ease;
+      }
+      .schedule-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .schedule-dot {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 6px 20px rgba(201, 150, 106, 0.4);
+        position: relative;
+        z-index: 1;
+      }
+      .schedule-content {
+        flex: 1;
+        padding: 20px 24px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(45, 27, 20, 0.06);
+        transition: transform 0.3s;
+      }
+      .schedule-content:hover {
+        transform: translateX(6px);
+      }
+      .schedule-time {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--rose-gold);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .schedule-content h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        color: var(--dark);
+      }
+      .schedule-content p {
+        font-size: 13px;
+        color: #9a8075;
+        margin-top: 4px;
+      }
+
+      /* ===== LOCATION ===== */
+      #location {
+        background: var(--cream);
+      }
+      .location-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .location-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      .location-text h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        color: var(--dark);
+        margin-bottom: 12px;
+      }
+      .location-text p {
+        color: #7a6055;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+      .location-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        color: white;
+        padding: 14px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+      }
+      .location-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(201, 150, 106, 0.4);
+      }
+      .location-details {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .location-detail {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid rgba(201, 150, 106, 0.15);
+      }
+      .location-detail-icon {
+        font-size: 18px;
+      }
+      .location-detail p {
+        font-size: 14px;
+        color: var(--dark2);
+      }
+      .map-wrapper {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 16px 50px rgba(45, 27, 20, 0.1);
+        border: 4px solid white;
+      }
+      .map-wrapper iframe {
+        display: block;
+      }
+
+      /* ===== WISHES ===== */
+      #wishes {
+        background: linear-gradient(135deg, #fdf0f3, #faf6f0);
+      }
+      .wishes-form {
+        max-width: 600px;
+        margin: 0 auto 50px;
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 16px 50px rgba(45, 27, 20, 0.08);
+        border: 1px solid rgba(201, 150, 106, 0.15);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--rose-gold);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1px solid rgba(201, 150, 106, 0.3);
+        border-radius: 12px;
+        font-family: "Lato", sans-serif;
+        font-size: 14px;
+        color: var(--dark);
+        background: var(--cream);
+        outline: none;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+        resize: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--rose-gold);
+        box-shadow: 0 0 0 3px rgba(201, 150, 106, 0.1);
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        color: white;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(201, 150, 106, 0.4);
+      }
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .wish-card {
+        background: white;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(45, 27, 20, 0.06);
+        border: 1px solid rgba(201, 150, 106, 0.15);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        animation: wishAppear 0.5s ease both;
+      }
+      .wish-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(45, 27, 20, 0.1);
+      }
+      @keyframes wishAppear {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .wish-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .wish-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blush), var(--champagne));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .wish-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        color: var(--dark);
+      }
+      .wish-date {
+        font-size: 11px;
+        color: #bbb;
+      }
+      .wish-text {
+        font-size: 14px;
+        color: #7a6055;
+        line-height: 1.7;
+        font-style: italic;
+      }
+      .wish-hearts {
+        margin-top: 12px;
+        color: var(--rose-gold);
+        font-size: 14px;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--dark);
+        padding: 60px 20px 30px;
+        text-align: center;
+      }
+      footer .footer-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 22px;
+        color: var(--champagne);
+        line-height: 1.6;
+        max-width: 500px;
+        margin: 0 auto 24px;
+      }
+      footer .footer-names {
+        font-family: "Cinzel", serif;
+        font-size: 16px;
+        letter-spacing: 4px;
+        color: var(--rose-gold);
+        margin-bottom: 24px;
+      }
+      footer .footer-heart {
+        font-size: 28px;
+        display: block;
+        margin: 20px auto;
+        animation: heartBeat 1.5s ease-in-out infinite;
+      }
+      footer .footer-divider {
+        height: 1px;
+        background: rgba(201, 150, 106, 0.2);
+        max-width: 300px;
+        margin: 24px auto;
+      }
+      footer p.footer-copy {
+        font-size: 12px;
+        color: rgba(232, 213, 176, 0.4);
+        letter-spacing: 2px;
+      }
+
+      /* ===== RSVP FLOAT ===== */
+      #rsvp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 400;
+        background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+        color: white;
+        padding: 14px 24px;
+        border-radius: 50px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        box-shadow: 0 8px 30px rgba(201, 150, 106, 0.5);
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s;
+        animation: floatBtn 3s ease-in-out infinite;
+      }
+      #rsvp-float:hover {
+        transform: scale(1.05) translateY(-2px);
+      }
+      @keyframes floatBtn {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* ===== DARK MODE ===== */
+      body.dark {
+        --cream: #1a1008;
+        --light-blush: #1e0e10;
+        --dark: #f5ede0;
+        --dark2: #e8d5b0;
+      }
+      body.dark nav {
+        background: rgba(20, 12, 6, 0.9);
+      }
+      body.dark .event-card,
+      body.dark .couple-card,
+      body.dark .timeline-card,
+      body.dark .schedule-content,
+      body.dark .location-detail,
+      body.dark .wishes-form,
+      body.dark .wish-card {
+        background: #2a1510;
+        border-color: rgba(201, 150, 106, 0.2);
+      }
+      body.dark .timeline-card p,
+      body.dark .event-card p,
+      body.dark .couple-card .couple-bio,
+      body.dark .schedule-content p {
+        color: #bba090;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .couple-grid {
+          grid-template-columns: 1fr;
+        }
+        .couple-divider {
+          order: -1;
+        }
+        .timeline::before {
+          left: 24px;
+        }
+        .timeline-item,
+        .timeline-item.right {
+          flex-direction: column;
+        }
+        .gallery-grid {
+          columns: 2;
+        }
+        .location-info {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          padding: 14px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .countdown-grid {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 500px) {
+        .gallery-grid {
+          columns: 1;
+        }
+        .countdown-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cd-number {
+          font-size: 30px;
+        }
+      }
+
+      /* Lantern animation */
+      .lantern {
+        position: absolute;
+        pointer-events: none;
+        animation: lanternFloat 8s ease-in-out infinite;
+        font-size: 28px;
+        opacity: 0.7;
+      }
+      @keyframes lanternFloat {
+        0% {
+          transform: translateY(0) rotate(-5deg);
+          opacity: 0.5;
+        }
+        25% {
+          transform: translateY(-30px) rotate(5deg);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-15px) rotate(-3deg);
+          opacity: 0.6;
+        }
+        75% {
+          transform: translateY(-40px) rotate(4deg);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(0) rotate(-5deg);
+          opacity: 0.5;
+        }
+      }
+
+      /* confetti */
+      .confetti-piece {
+        position: fixed;
+        top: -10px;
+        width: 8px;
+        height: 8px;
+        animation: confettiFall linear forwards;
+        z-index: 9998;
+        pointer-events: none;
+        border-radius: 2px;
+      }
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-10px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* SVG illustrations */
+      .hero-illustration {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-rings">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring-center">💍</div>
+      </div>
+      <h1>Nabil & Kabita</h1>
+      <p>Wedding Invitation Loading...</p>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Floating RSVP -->
+    <button
+      id="rsvp-float"
+      onclick="
+        document.getElementById('wishes').scrollIntoView({ behavior: 'smooth' })
+      "
+    >
+      💌 RSVP Now
+    </button>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+      <div class="nav-brand">N ❤ K</div>
+      <ul class="nav-links">
+        <li><a href="#love-story">Our Story</a></li>
+        <li><a href="#countdown">Countdown</a></li>
+        <li><a href="#event-details">Details</a></li>
+        <li><a href="#couple">Couple</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#wishes">Wishes</a></li>
+      </ul>
+      <div class="nav-right">
+        <button id="dark-toggle" onclick="toggleDark()">🌙</button>
+        <button id="music-btn" onclick="toggleMusic()">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">Music Off</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <canvas id="particle-canvas"></canvas>
+
+      <!-- Floating decorative elements -->
+      <div id="float-container"></div>
+
+      <!-- Lanterns -->
+      <div
+        class="lantern"
+        style="left: 8%; top: 15%; animation-delay: 0s; font-size: 32px"
+      >
+        🏮
+      </div>
+      <div class="lantern" style="right: 10%; top: 20%; animation-delay: 2s">
+        🏮
+      </div>
+      <div
+        class="lantern"
+        style="left: 20%; top: 35%; animation-delay: 4s; font-size: 20px"
+      >
+        🪔
+      </div>
+      <div
+        class="lantern"
+        style="right: 22%; top: 40%; animation-delay: 1s; font-size: 20px"
+      >
+        🪔
+      </div>
+
+      <!-- Garden illustration SVG -->
+      <svg
+        class="hero-illustration"
+        viewBox="0 0 1440 320"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <!-- Ground -->
+        <ellipse
+          cx="720"
+          cy="340"
+          rx="800"
+          ry="80"
+          fill="rgba(120,180,80,0.15)"
+        />
+        <!-- Grass hills -->
+        <path
+          d="M0,280 Q180,200 360,250 Q540,300 720,230 Q900,160 1080,240 Q1260,310 1440,260 L1440,320 L0,320Z"
+          fill="rgba(100,160,60,0.18)"
+        />
+        <path
+          d="M0,300 Q200,260 400,280 Q600,300 800,270 Q1000,240 1200,275 Q1350,295 1440,280 L1440,320 L0,320Z"
+          fill="rgba(120,180,80,0.22)"
+        />
+        <!-- Trees left -->
+        <g transform="translate(80,160)">
+          <rect
+            x="-6"
+            y="80"
+            width="12"
+            height="50"
+            fill="rgba(100,70,40,0.5)"
+            rx="3"
+          />
+          <ellipse cx="0" cy="70" rx="40" ry="60" fill="rgba(80,150,60,0.25)" />
+          <ellipse
+            cx="-15"
+            cy="85"
+            rx="30"
+            ry="45"
+            fill="rgba(100,170,70,0.2)"
+          />
+          <ellipse
+            cx="20"
+            cy="80"
+            rx="30"
+            ry="45"
+            fill="rgba(100,170,70,0.18)"
+          />
+        </g>
+        <!-- Trees right -->
+        <g transform="translate(1360,150)">
+          <rect
+            x="-6"
+            y="80"
+            width="12"
+            height="60"
+            fill="rgba(100,70,40,0.5)"
+            rx="3"
+          />
+          <ellipse cx="0" cy="65" rx="45" ry="65" fill="rgba(80,150,60,0.25)" />
+          <ellipse
+            cx="-18"
+            cy="80"
+            rx="30"
+            ry="48"
+            fill="rgba(100,170,70,0.2)"
+          />
+        </g>
+        <!-- Flowers scattered -->
+        <g>
+          <circle cx="200" cy="295" r="8" fill="rgba(242,196,206,0.7)" />
+          <circle cx="210" cy="285" r="6" fill="rgba(201,150,106,0.6)" />
+          <circle cx="350" cy="300" r="7" fill="rgba(242,196,206,0.6)" />
+          <circle cx="600" cy="295" r="6" fill="rgba(201,150,106,0.5)" />
+          <circle cx="850" cy="290" r="8" fill="rgba(242,196,206,0.7)" />
+          <circle cx="1100" cy="295" r="7" fill="rgba(201,150,106,0.6)" />
+          <circle cx="1250" cy="298" r="6" fill="rgba(242,196,206,0.6)" />
+        </g>
+        <!-- Groom cartoon (simplified) -->
+        <g transform="translate(640,110)">
+          <!-- Body suit -->
+          <rect
+            x="-16"
+            y="64"
+            width="32"
+            height="56"
+            fill="rgba(45,27,20,0.85)"
+            rx="4"
+          />
+          <!-- Shirt white -->
+          <rect
+            x="-8"
+            y="66"
+            width="16"
+            height="30"
+            fill="rgba(250,246,240,0.9)"
+            rx="2"
+          />
+          <!-- Bow tie -->
+          <polygon points="-6,74 0,78 6,74 0,70" fill="rgba(201,150,106,0.9)" />
+          <!-- Head -->
+          <circle cx="0" cy="52" r="24" fill="rgba(210,170,130,0.9)" />
+          <!-- Hair -->
+          <ellipse cx="0" cy="32" rx="18" ry="10" fill="rgba(60,30,15,0.85)" />
+          <rect
+            x="-18"
+            y="32"
+            width="36"
+            height="10"
+            fill="rgba(60,30,15,0.85)"
+            rx="2"
+          />
+          <!-- Eyes -->
+          <circle cx="-8" cy="52" r="4" fill="white" />
+          <circle cx="8" cy="52" r="4" fill="white" />
+          <circle cx="-8" cy="53" r="2" fill="rgba(60,30,15,0.9)" />
+          <circle cx="8" cy="53" r="2" fill="rgba(60,30,15,0.9)" />
+          <!-- Smile -->
+          <path
+            d="M-6 60 Q0 65 6 60"
+            stroke="rgba(180,100,80,0.8)"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <!-- Legs -->
+          <rect
+            x="-14"
+            y="116"
+            width="12"
+            height="30"
+            fill="rgba(45,27,20,0.85)"
+            rx="3"
+          />
+          <rect
+            x="2"
+            y="116"
+            width="12"
+            height="30"
+            fill="rgba(45,27,20,0.85)"
+            rx="3"
+          />
+          <!-- Shoes -->
+          <ellipse cx="-8" cy="148" rx="10" ry="5" fill="rgba(30,15,5,0.9)" />
+          <ellipse cx="8" cy="148" rx="10" ry="5" fill="rgba(30,15,5,0.9)" />
+          <!-- Arms holding bouquet -->
+          <rect
+            x="16"
+            y="70"
+            width="12"
+            height="28"
+            fill="rgba(45,27,20,0.85)"
+            rx="4"
+            transform="rotate(20,22,84)"
+          />
+        </g>
+        <!-- Bride cartoon -->
+        <g transform="translate(800,95)">
+          <!-- Dress -->
+          <path
+            d="M-20,70 L-35,155 Q0,165 35,155 L20,70Z"
+            fill="rgba(250,246,240,0.95)"
+          />
+          <!-- Dress details -->
+          <path
+            d="M-20,70 L-30,120 Q0,128 30,120 L20,70Z"
+            fill="rgba(242,196,206,0.4)"
+          />
+          <!-- Belt -->
+          <rect
+            x="-18"
+            y="68"
+            width="36"
+            height="8"
+            fill="rgba(201,150,106,0.7)"
+            rx="4"
+          />
+          <!-- Bodice -->
+          <rect
+            x="-16"
+            y="52"
+            width="32"
+            height="22"
+            fill="rgba(250,246,240,0.95)"
+            rx="4"
+          />
+          <!-- Head -->
+          <circle cx="0" cy="38" r="24" fill="rgba(210,170,130,0.9)" />
+          <!-- Hair veil -->
+          <ellipse cx="0" cy="20" rx="22" ry="14" fill="rgba(80,40,20,0.8)" />
+          <path
+            d="M-22,28 Q-18,55 -20,80"
+            stroke="rgba(80,40,20,0.7)"
+            stroke-width="4"
+            fill="none"
+          />
+          <path
+            d="M22,28 Q18,55 20,80"
+            stroke="rgba(80,40,20,0.7)"
+            stroke-width="4"
+            fill="none"
+          />
+          <!-- Veil white -->
+          <path
+            d="M-18,18 Q0,10 18,18 L22,70 Q0,65 -22,70Z"
+            fill="rgba(250,246,240,0.45)"
+          />
+          <!-- Eyes -->
+          <circle cx="-8" cy="38" r="4" fill="white" />
+          <circle cx="8" cy="38" r="4" fill="white" />
+          <circle cx="-8" cy="39" r="2" fill="rgba(60,30,15,0.9)" />
+          <circle cx="8" cy="39" r="2" fill="rgba(60,30,15,0.9)" />
+          <!-- Lashes -->
+          <line
+            x1="-11"
+            y1="34"
+            x2="-9"
+            y2="32"
+            stroke="rgba(60,30,15,0.8)"
+            stroke-width="1"
+          />
+          <line
+            x1="-8"
+            y1="33"
+            x2="-7"
+            y2="31"
+            stroke="rgba(60,30,15,0.8)"
+            stroke-width="1"
+          />
+          <line
+            x1="9"
+            y1="34"
+            x2="11"
+            y2="32"
+            stroke="rgba(60,30,15,0.8)"
+            stroke-width="1"
+          />
+          <!-- Smile -->
+          <path
+            d="M-6 46 Q0 51 6 46"
+            stroke="rgba(180,100,80,0.8)"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <!-- Bouquet -->
+          <circle cx="-26" cy="85" r="14" fill="rgba(242,196,206,0.9)" />
+          <circle cx="-20" cy="75" r="10" fill="rgba(201,150,106,0.7)" />
+          <circle cx="-32" cy="78" r="10" fill="rgba(255,180,200,0.7)" />
+          <line
+            x1="-26"
+            y1="99"
+            x2="-26"
+            y2="120"
+            stroke="rgba(80,120,40,0.7)"
+            stroke-width="3"
+          />
+          <!-- Flower details on bouquet -->
+          <circle cx="-26" cy="85" r="5" fill="rgba(255,220,230,0.9)" />
+          <circle cx="-20" cy="75" r="4" fill="rgba(230,190,150,0.8)" />
+          <!-- Feet/shoes -->
+          <ellipse
+            cx="-12"
+            cy="158"
+            rx="8"
+            ry="5"
+            fill="rgba(201,150,106,0.6)"
+          />
+          <ellipse
+            cx="12"
+            cy="158"
+            rx="8"
+            ry="5"
+            fill="rgba(201,150,106,0.6)"
+          />
+        </g>
+        <!-- Arch / floral arch -->
+        <g transform="translate(720,40)">
+          <!-- Arch structure -->
+          <path
+            d="M-100,200 L-100,-20 Q-100,-70 0,-70 Q100,-70 100,-20 L100,200"
+            stroke="rgba(201,150,106,0.5)"
+            stroke-width="4"
+            fill="none"
+          />
+          <!-- Flowers on arch -->
+          <circle cx="-100" cy="0" r="10" fill="rgba(242,196,206,0.7)" />
+          <circle cx="-95" cy="-20" r="8" fill="rgba(255,200,210,0.6)" />
+          <circle cx="-80" cy="-50" r="10" fill="rgba(242,196,206,0.8)" />
+          <circle cx="-50" cy="-68" r="9" fill="rgba(201,150,106,0.6)" />
+          <circle cx="0" cy="-72" r="11" fill="rgba(242,196,206,0.7)" />
+          <circle cx="50" cy="-68" r="9" fill="rgba(201,150,106,0.6)" />
+          <circle cx="80" cy="-50" r="10" fill="rgba(242,196,206,0.8)" />
+          <circle cx="95" cy="-20" r="8" fill="rgba(255,200,210,0.6)" />
+          <circle cx="100" cy="0" r="10" fill="rgba(242,196,206,0.7)" />
+          <!-- Leaves -->
+          <ellipse
+            cx="-90"
+            cy="-35"
+            rx="12"
+            ry="6"
+            fill="rgba(100,170,80,0.4)"
+            transform="rotate(-30,-90,-35)"
+          />
+          <ellipse
+            cx="90"
+            cy="-35"
+            rx="12"
+            ry="6"
+            fill="rgba(100,170,80,0.4)"
+            transform="rotate(30,90,-35)"
+          />
+        </g>
+        <!-- Heart between couple -->
+        <text
+          x="720"
+          y="195"
+          text-anchor="middle"
+          font-size="28"
+          fill="rgba(201,150,106,0.85)"
+        >
+          ♥
+        </text>
+        <!-- Ground flowers decorative -->
+        <g>
+          <circle cx="480" cy="298" r="5" fill="rgba(242,196,206,0.8)" />
+          <circle cx="490" cy="292" r="4" fill="rgba(201,150,106,0.7)" />
+          <circle cx="475" cy="290" r="3" fill="rgba(255,200,210,0.7)" />
+          <circle cx="960" cy="298" r="5" fill="rgba(242,196,206,0.8)" />
+          <circle cx="970" cy="292" r="4" fill="rgba(201,150,106,0.7)" />
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <p class="hero-tag">✦ You Are Cordially Invited ✦</p>
+        <div class="hero-names">
+          <span class="name-a">Nabil Islam Hamza</span>
+          <span class="heart-divider">❤</span>
+          <span class="name-b">Sanjida Kabir Kabita</span>
+        </div>
+        <p class="hero-date">The Wedding Ceremony · 2025</p>
+        <a href="#countdown" class="hero-cta">
+          View Invitation <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Mark Your Calendar ✦</span>
+        <h2 class="section-title">Counting Down to <em>Forever</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>💍</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="countdown-grid reveal">
+        <div class="cd-card">
+          <div class="cd-number" id="cd-days">10</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div class="cd-card">
+          <div class="cd-number" id="cd-hours">07</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="cd-card">
+          <div class="cd-number" id="cd-mins">30</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div class="cd-card">
+          <div class="cd-number" id="cd-secs">60</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Story Section -->
+    <section id="love-story">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Our Journey ✦</span>
+        <h2 class="section-title">Our <em>Love Story</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>💕</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">👋</div>
+          <div class="timeline-card">
+            <div class="timeline-year">THE BEGINNING</div>
+            <h3>First Meeting</h3>
+            <p>
+              Two souls crossed paths on an ordinary day that turned
+              extraordinary. A glance, a smile, and the universe quietly
+              rearranged itself.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-icon">☕</div>
+          <div class="timeline-card">
+            <div class="timeline-year">GROWING CLOSER</div>
+            <h3>First Date</h3>
+            <p>
+              Over warm cups of tea and endless conversations, we discovered the
+              magic of truly knowing someone. Time stood still and the world
+              fell away.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">✈️</div>
+          <div class="timeline-card">
+            <div class="timeline-year">ADVENTURES</div>
+            <h3>Adventures Together</h3>
+            <p>
+              Every journey became more beautiful with two hearts sharing the
+              wonder. From quiet walks to grand adventures, love deepened with
+              every step.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-icon">💍</div>
+          <div class="timeline-card">
+            <div class="timeline-year">THE PROPOSAL</div>
+            <h3>He Asked, She Said Yes</h3>
+            <p>
+              Under a sky full of stars, with a heart full of love, came the
+              question that would change everything. One magical moment sealed
+              forever.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">💒</div>
+          <div class="timeline-card">
+            <div class="timeline-year">FOREVER</div>
+            <h3>The Wedding Day</h3>
+            <p>
+              Now we stand at the beginning of forever, inviting you to witness
+              the most beautiful chapter of our love story. Join us as we say "I
+              Do."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details -->
+    <section id="event-details">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Wedding Details ✦</span>
+        <h2 class="section-title">The <em>Big Day</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>🌸</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="event-grid">
+        <div class="event-card reveal">
+          <div class="event-icon">📅</div>
+          <h3>Wedding Date</h3>
+          <div class="event-value">July 10, 2026</div>
+          <p>Friday · Auspicious Day</p>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">⏰</div>
+          <h3>Ceremony Time</h3>
+          <div class="event-value">6:00 PM</div>
+          <p>Doors open at 5:30 PM</p>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">🏛️</div>
+          <h3>Venue</h3>
+          <div class="event-value">Golden Gate Restaurant & Party Center</div>
+          <p>Banani, Dhaka, Bangladesh</p>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">👗</div>
+          <h3>Dress Code</h3>
+          <div class="event-value">Formal Elegance</div>
+          <p>Gold, Ivory & Blush tones preferred</p>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">🌹</div>
+          <h3>Theme</h3>
+          <div class="event-value">Rose Garden</div>
+          <p>Romantic floral arrangements throughout</p>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">📝</div>
+          <h3>Note</h3>
+          <div class="event-value">Kindly RSVP</div>
+          <p>by November 30, 2025 to reserve your seat</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Section -->
+    <section id="couple">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Meet the Couple ✦</span>
+        <h2 class="section-title">The <em>Happy Couple</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>👫</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="couple-grid reveal">
+        <div class="couple-card">
+          <div class="couple-avatar">🤵</div>
+          <div class="couple-name">Nabil Islam Hamza</div>
+          <div class="couple-role">The Groom</div>
+          <p class="couple-bio">
+            A man of quiet strength and warm laughter. Nabil's heart is as vast
+            as the sky, and his love is the kind that makes every ordinary day
+            extraordinary.
+          </p>
+        </div>
+        <div class="couple-divider">
+          <span class="big-heart">❤️</span>
+          <p>Made for<br />each other</p>
+        </div>
+        <div class="couple-card">
+          <div class="couple-avatar">👰</div>
+          <div class="couple-name">Sanjida Kabir Kabita</div>
+          <div class="couple-role">The Bride</div>
+          <p class="couple-bio">
+            Grace, warmth and infectious joy — Kabita brings light to every room
+            she enters. Her love story with Nabil is written in the stars, meant
+            to be.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Our Memories ✦</span>
+        <h2 class="section-title" style="color: var(--champagne)">
+          Captured <em>Moments</em>
+        </h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>📸</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Generated gallery cards -->
+      </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ The Programme ✦</span>
+        <h2 class="section-title">Wedding <em>Schedule</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>✨</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="schedule-list" id="schedule-list">
+        <div class="schedule-item">
+          <div class="schedule-dot">🚗</div>
+          <div class="schedule-content">
+            <div class="schedule-time">5:00 PM — 5:30 PM</div>
+            <h3>Guest Arrival & Welcome</h3>
+            <p>
+              Welcome drinks and canapés as guests are escorted to their seats
+            </p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-dot">💍</div>
+          <div class="schedule-content">
+            <div class="schedule-time">6:00 PM — 7:00 PM</div>
+            <h3>Wedding Ceremony</h3>
+            <p>The sacred exchange of vows and rings under floral arches</p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-dot">📸</div>
+          <div class="schedule-content">
+            <div class="schedule-time">7:00 PM — 7:30 PM</div>
+            <h3>Couple Photography</h3>
+            <p>The couple's first photos as a married pair in the garden</p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-dot">🍽️</div>
+          <div class="schedule-content">
+            <div class="schedule-time">7:30 PM — 9:30 PM</div>
+            <h3>Wedding Dinner</h3>
+            <p>A grand feast with traditional and contemporary dishes</p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-dot">🎉</div>
+          <div class="schedule-content">
+            <div class="schedule-time">9:30 PM — 11:00 PM</div>
+            <h3>Reception & Celebration</h3>
+            <p>
+              Dancing, music, and joyful celebrations with family and friends
+            </p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-dot">✨</div>
+          <div class="schedule-content">
+            <div class="schedule-time">11:00 PM</div>
+            <h3>Grand Finale & Farewell</h3>
+            <p>A sparkling send-off for the newlyweds into their new journey</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Find Us ✦</span>
+        <h2 class="section-title">The <em>Venue</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>📍</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="location-container reveal">
+        <div class="location-info">
+          <div class="location-text">
+            <h3>Golden Gate Restaurant & Party Center</h3>
+            <p>
+              A stunning venue nestled in the heart of Banani, designed for
+              unforgettable celebrations. Adorned with fairy lights and floral
+              elegance.
+            </p>
+            <a
+              href="https://maps.google.com?q=Banani,Dhaka,Bangladesh"
+              target="_blank"
+              class="location-btn"
+            >
+              🗺️ Get Directions
+            </a>
+          </div>
+          <div class="location-details">
+            <div class="location-detail">
+              <span class="location-detail-icon">📍</span>
+              <p>Shahid Baki Rd, Dhaka 1219</p>
+            </div>
+            <div class="location-detail">
+              <span class="location-detail-icon">📞</span>
+              <p>+880 1700-000000 (For Directions)</p>
+            </div>
+            <div class="location-detail">
+              <span class="location-detail-icon">🚗</span>
+              <p>Valet parking available for all guests</p>
+            </div>
+            <div class="location-detail">
+              <span class="location-detail-icon">🕕</span>
+              <p>Gates open at 5:00 PM sharp</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.8833144049713!2d90.42040007669006!3d23.751540088730014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b9061563213d%3A0x6f698391c073f1c7!2sGolden%20Gate%20Restaurant%20%26%20Party%20Center!5e0!3m2!1sen!2sbd!4v1780212259553!5m2!1sen!2sbd"
+            width="100%"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section id="wishes">
+      <div class="section-header reveal">
+        <span class="section-tag">✦ Share Your Love ✦</span>
+        <h2 class="section-title">Leave Your <em>Wishes</em></h2>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span>💌</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="wishes-form reveal">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="wish-name" placeholder="Enter your name..." />
+        </div>
+        <div class="form-group">
+          <label>Your Wish Message</label>
+          <textarea
+            id="wish-text"
+            rows="4"
+            placeholder="Write a heartfelt message for the couple..."
+          ></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitWish()">
+          Send Your Wishes 💌
+        </button>
+      </div>
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p class="footer-quote">
+        "Two souls, one heart — a love story written by the stars and sealed
+        with forever."
+      </p>
+      <span class="footer-heart">❤️</span>
+      <div class="footer-names">Nabil Islam Hamza & Sanjida Kabir Kabita</div>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">
+        July 10, 2026 · Golden Gate Restaurant & Party Center, Dhaka · Made with
+        Love
+      </p>
+    </footer>
+
+    <script>
+      // ===== DARK MODE =====
+      function toggleDark() {
+        document.body.classList.toggle("dark");
+        const btn = document.getElementById("dark-toggle");
+        btn.textContent = document.body.classList.contains("dark")
+          ? "☀️"
+          : "🌙";
+      }
+
+      // ===== SCROLL PROGRESS =====
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        document.getElementById("scroll-progress").style.width = pct + "%";
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      // ===== COUNTDOWN =====
+      const weddingDate = new Date("july 10,2026 00:00:00").getTime();
+      function updateCountdown() {
+        const now = new Date();
+        const diff = weddingDate - now;
+        if (diff <= 0) {
+          ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(
+            (id) => (document.getElementById(id).textContent = "00"),
+          );
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const pad = (n) => String(n).padStart(2, "0");
+
+        const updateEl = (id, val) => {
+          const el = document.getElementById(id);
+          const padded = pad(val);
+          if (el.textContent !== padded) {
+            el.style.transform = "scale(1.2)";
+            el.style.color = "var(--rose-gold)";
+            el.textContent = padded;
+            setTimeout(() => {
+              el.style.transform = "";
+              el.style.color = "";
+            }, 150);
+          }
+        };
+        updateEl("cd-days", d);
+        updateEl("cd-hours", h);
+        updateEl("cd-mins", m);
+        updateEl("cd-secs", s);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ===== PARTICLE CANVAS =====
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 3 + 1;
+          this.speedX = (Math.random() - 0.5) * 0.4;
+          this.speedY = -Math.random() * 0.6 - 0.2;
+          this.opacity = Math.random() * 0.6 + 0.1;
+          this.type = Math.random() > 0.5 ? "circle" : "heart";
+          this.color = [
+            "rgba(201,150,106,",
+            "rgba(242,196,206,",
+            "rgba(232,213,176,",
+          ][Math.floor(Math.random() * 3)];
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.opacity -= 0.001;
+          if (this.y < -10 || this.opacity <= 0) this.reset();
+        }
+        draw() {
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = this.color + this.opacity + ")";
+          if (this.type === "circle") {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.font = this.size * 4 + "px serif";
+            ctx.fillText("❤", this.x, this.y);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      // ===== FLOATING ELEMENTS =====
+      const floatSymbols = [
+        "🌸",
+        "🌺",
+        "✿",
+        "🌹",
+        "💐",
+        "💮",
+        "🏵️",
+        "🌷",
+        "✨",
+        "💫",
+        "⭐",
+        "🌟",
+        "💕",
+        "💖",
+        "💗",
+      ];
+      const container = document.getElementById("float-container");
+      function createFloat() {
+        const el = document.createElement("div");
+        el.className = "float-el";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = 16 + Math.random() * 20 + "px";
+        el.style.animationDuration = 8 + Math.random() * 8 + "s";
+        el.style.animationDelay = Math.random() * 5 + "s";
+        el.textContent =
+          floatSymbols[Math.floor(Math.random() * floatSymbols.length)];
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 18000);
+      }
+      setInterval(createFloat, 1200);
+      for (let i = 0; i < 8; i++) setTimeout(createFloat, i * 400);
+
+      // ===== CONFETTI =====
+      function launchConfetti() {
+        const colors = [
+          "#C9966A",
+          "#E8D5B0",
+          "#F2C4CE",
+          "#D4AF7A",
+          "#FAF6F0",
+          "#FF9999",
+        ];
+        for (let i = 0; i < 80; i++) {
+          setTimeout(() => {
+            const c = document.createElement("div");
+            c.className = "confetti-piece";
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            c.style.animationDuration = 2 + Math.random() * 3 + "s";
+            c.style.animationDelay = Math.random() * 1 + "s";
+            c.style.width = 5 + Math.random() * 8 + "px";
+            c.style.height = 5 + Math.random() * 8 + "px";
+            c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+          }, i * 30);
+        }
+      }
+      setTimeout(launchConfetti, 3400);
+
+      // ===== SCROLL REVEAL =====
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal, .timeline-item, .schedule-item")
+        .forEach((el) => revealObserver.observe(el));
+
+      // ===== GALLERY =====
+      const galleryData = [
+        { emoji: "💑", label: "Together", h: 220 },
+        { emoji: "🌹", label: "Roses", h: 160 },
+        { emoji: "💍", label: "The Ring", h: 180 },
+        { emoji: "🌸", label: "Blossoms", h: 240 },
+        { emoji: "💏", label: "First Kiss", h: 200 },
+        { emoji: "🥂", label: "Cheers", h: 170 },
+        { emoji: "🎂", label: "Sweet Moments", h: 190 },
+        { emoji: "🌙", label: "Moonlit Night", h: 155 },
+        { emoji: "📸", label: "Our Story", h: 210 },
+      ];
+      const galleryColors = [
+        "linear-gradient(135deg,#F2C4CE,#E8D5B0)",
+        "linear-gradient(135deg,#C9966A,#F2C4CE)",
+        "linear-gradient(135deg,#E8D5B0,#D4AF7A)",
+        "linear-gradient(135deg,#FAF6F0,#F2C4CE)",
+        "linear-gradient(135deg,#D4AF7A,#C9966A)",
+        "linear-gradient(135deg,#FDF0F3,#E8D5B0)",
+        "linear-gradient(135deg,#C9966A,#FAF6F0)",
+        "linear-gradient(135deg,#F2C4CE,#D4AF7A)",
+        "linear-gradient(135deg,#E8D5B0,#FDF0F3)",
+      ];
+      const gg = document.getElementById("gallery-grid");
+      galleryData.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "gallery-item reveal";
+        div.innerHTML = `
+    <div class="gallery-placeholder" style="height:${item.h}px;background:${galleryColors[i]}">
+      <span style="font-size:52px">${item.emoji}</span>
+    </div>
+    <div class="gallery-overlay"><p>${item.label}</p></div>
+  `;
+        gg.appendChild(div);
+      });
+
+      // ===== WISHES =====
+      const defaultWishes = [
+        {
+          name: "Tasneem & Family",
+          text: "May your love grow stronger with every sunrise and every sunset. Wishing you a lifetime of joy and laughter!",
+          hearts: "❤️❤️❤️",
+        },
+        {
+          name: "Rafiq Bhai",
+          text: "Nabil, you found your true soulmate! Kabita, welcome to the family. Wishing you both eternal happiness!",
+          hearts: "💕💕",
+        },
+        {
+          name: "Mithila & Shams",
+          text: "Two beautiful souls joining as one. May your journey together be filled with endless blessings, love and adventure!",
+          hearts: "💖💖💖",
+        },
+      ];
+      const wg = document.getElementById("wishes-grid");
+      defaultWishes.forEach((w) => addWishCard(w.name, w.text, w.hearts));
+
+      function addWishCard(name, text, hearts = "❤️❤️") {
+        const avatarEmojis = ["🌸", "💫", "🌺", "✨", "💐", "🌹", "💮", "⭐"];
+        const card = document.createElement("div");
+        card.className = "wish-card";
+        card.innerHTML = `
+    <div class="wish-header">
+      <div class="wish-avatar">${avatarEmojis[Math.floor(Math.random() * avatarEmojis.length)]}</div>
+      <div>
+        <div class="wish-name">${name}</div>
+        <div class="wish-date">${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div>
+      </div>
+    </div>
+    <p class="wish-text">"${text}"</p>
+    <div class="wish-hearts">${hearts}</div>
+  `;
+        wg.prepend(card);
+      }
+
+      function submitWish() {
+        const name = document.getElementById("wish-name").value.trim();
+        const text = document.getElementById("wish-text").value.trim();
+        if (!name || !text) {
+          alert("Please enter your name and wish!");
+          return;
+        }
+        addWishCard(name, text);
+        document.getElementById("wish-name").value = "";
+        document.getElementById("wish-text").value = "";
+        // mini confetti
+        for (let i = 0; i < 20; i++)
+          setTimeout(() => {
+            const c = document.createElement("div");
+            c.className = "confetti-piece";
+            c.style.cssText = `left:${30 + Math.random() * 40}vw;background:${["#C9966A", "#F2C4CE", "#E8D5B0"][i % 3]};animation-duration:2s;width:8px;height:8px;border-radius:50%`;
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 2500);
+          }, i * 50);
+      }
+
+      // ===== MUSIC =====
+      let musicOn = false;
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let musicInterval;
+      function toggleMusic() {
+        musicOn = !musicOn;
+        document.getElementById("music-label").textContent = musicOn
+          ? "Music On"
+          : "Music Off";
+        document.getElementById("music-icon").textContent = musicOn
+          ? "🎶"
+          : "🎵";
+        if (musicOn) {
+          // Play a gentle tonal sequence
+          playNote(261.63, 0, 0.5); // C
+          playNote(329.63, 0.5, 0.5); // E
+          playNote(392.0, 1.0, 0.5); // G
+          playNote(329.63, 1.5, 0.5);
+          musicInterval = setInterval(() => {
+            const notes = [
+              261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88,
+            ];
+            let t = 0;
+            notes.forEach((n) => {
+              playNote(n, t, 0.4);
+              t += 0.45;
+            });
+          }, 3200);
+        } else {
+          clearInterval(musicInterval);
+        }
+      }
+
+      function playNote(freq, delay, dur) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0, audioCtx.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(
+          0.08,
+          audioCtx.currentTime + delay + 0.05,
+        );
+        gain.gain.linearRampToValueAtTime(
+          0,
+          audioCtx.currentTime + delay + dur,
+        );
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur + 0.05);
+      }
+
+      // ===== CURSOR EFFECT =====
+      document.addEventListener("mousemove", (e) => {
+        if (Math.random() > 0.94) {
+          const trail = document.createElement("div");
+          trail.style.cssText = `position:fixed;left:${e.clientX - 5}px;top:${e.clientY - 5}px;width:10px;height:10px;border-radius:50%;background:rgba(201,150,106,0.4);pointer-events:none;z-index:9999;transition:all 0.6s;`;
+          document.body.appendChild(trail);
+          setTimeout(() => {
+            trail.style.opacity = "0";
+            trail.style.transform = "scale(2)";
+          }, 10);
+          setTimeout(() => trail.remove(), 650);
+        }
+      });
+
+      // Re-observe dynamically added elements
+      setTimeout(() => {
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealObserver.observe(el));
+      }, 500);
+    </script>
+  </body>
+</html>
